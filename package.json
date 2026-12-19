@@ -1,6 +1,7 @@
 {
   "name": "@appdropper/mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
+  "mcpName": "io.github.appdropper-io/mcp",
   "description": "MCP server for App Dropper. Lets Claude Code, Cursor, VS Code Copilot and other MCP clients upload .apk and .ipa builds and return the tester install link.",
   "keywords": [
     "mcp",

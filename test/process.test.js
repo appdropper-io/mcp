@@ -7,6 +7,8 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { SERVER_ENTRY, TOKEN, startFakeApi, tmpDir } from "./helpers.js";
 
+const pkg = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+
 const GUARD = new URL("../dist/stdio-guard.js", import.meta.url).href;
 
 /** Spawns the server and speaks raw newline-delimited JSON-RPC to it. */
@@ -138,7 +140,7 @@ test("exits cleanly on SIGTERM", async () => {
 test("--version prints the version to stderr and leaves stdout empty", () => {
   const result = spawnSyncNode([SERVER_ENTRY, "--version"]);
   assert.equal(result.stdout, "");
-  assert.match(result.stderr, /^0\.2\.0\n$/);
+  assert.equal(result.stderr, `${pkg.version}\n`);
 });
 
 test("a 1 GB build is streamed, not buffered: memory stays flat", { timeout: 180_000 }, async () => {
