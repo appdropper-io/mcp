@@ -4,9 +4,9 @@ name: Publish to npm
 # repository: npm verifies this workflow over OIDC ("trusted publishing").
 # Configure it at npmjs.com → @appdropper/mcp → Settings → Trusted publishing:
 #   organization: appdropper-io   repository: mcp
-#   workflow: publish.yml         allowed action: npm publish
+#   workflow: publish.yml         allowed actions: none ticked (stage only)
 # Trusted publishing can only be configured once the package exists, so the
-# very first version is published by hand (see RELEASING.md).
+# very first version is published by hand.
 on:
   push:
     tags: ["v*"]
@@ -63,4 +63,7 @@ jobs:
             if (tools.join() !== "find_builds,get_build,list_apps,list_builds,upload_build,whoami") throw new Error(tools.join());
             console.log("ok:", tools.join(", "));'
 
-      - run: npm publish
+      # Staged, not live: npm holds the version until a maintainer approves it
+      # with 2FA under Staged Packages on npmjs.com. The trusted publisher isn't
+      # allowed to run a plain `npm publish`.
+      - run: npm stage publish

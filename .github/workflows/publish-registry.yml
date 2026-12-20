@@ -5,8 +5,8 @@ name: Publish to MCP Registry
 # OIDC login can prove ownership of the appdropper-io organization, and
 # `mcp-publisher login github` from a laptop can't.
 #
-# On a release tag it waits for publish.yml to get the version onto npm. If the
-# package was published by hand, run it from the Actions tab instead.
+# On a release tag it waits up to an hour for the version to be approved on npm.
+# If that takes longer, run it from the Actions tab afterwards.
 on:
   push:
     tags: ["v*"]
@@ -37,7 +37,7 @@ jobs:
 
       # The registry rejects a version npm doesn't have yet.
       - name: Wait for the npm release
-        timeout-minutes: 10
+        timeout-minutes: 60
         run: |
           VERSION="$(node -p "require('./server.json').packages[0].version")"
           until curl -fsS -o /dev/null "https://registry.npmjs.org/@appdropper%2fmcp/$VERSION"; do
