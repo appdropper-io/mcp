@@ -1,5 +1,7 @@
 # @appdropper/mcp
 
+[![App Dropper MCP server](https://glama.ai/mcp/servers/appdropper-io/mcp/badges/score.svg)](https://glama.ai/mcp/servers/appdropper-io/mcp)
+
 An MCP server for [App Dropper](https://appdropper.io). It lets your coding agent upload a local `.apk` or `.ipa` and hand you the tester install link without leaving the editor.
 
 Works with Claude Code, Cursor, VS Code with GitHub Copilot, GitHub Copilot CLI and any other MCP client that can launch a local stdio server.

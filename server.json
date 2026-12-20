@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.appdropper-io/mcp",
+  "title": "App Dropper",
+  "description": "Upload Android APK and iOS IPA builds from your coding agent and get a tester install link.",
+  "websiteUrl": "https://appdropper.io/mcp",
+  "repository": {
+    "url": "https://github.com/appdropper-io/mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://appdropper.io/logo-square.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "version": "0.2.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@appdropper/mcp",
+      "version": "0.2.1",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APPDROPPER_TOKEN",
+          "description": "API token from https://appdropper.io/dashboard/tokens. Not needed after `npx appdropper login`.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "APPDROPPER_MCP_TIMEOUT",
+          "description": "Seconds upload_build waits for App Dropper to process a build.",
+          "isRequired": false,
+          "format": "number",
+          "default": "600"
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,8 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { BUILD, READY, TOKEN, connect, startFakeApi, text, tmpDir, writeBuild } from "./helpers.js";
 
+const pkg = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+
 /** Runs `fn` with a fresh API + server, and checks no response leaked the token. */
 async function withServer(scenario, fn, connectOptions = {}) {
   const api = await startFakeApi(scenario);
@@ -110,7 +112,10 @@ describe("upload_build", () => {
       assert.equal(body.tag, "qa");
       assert.equal(body.ci, undefined, "an editor upload must not pretend to be CI");
       assert.equal(reserve.headers.authorization, `Bearer ${TOKEN}`);
-      assert.match(reserve.headers["user-agent"], /^appdropper-mcp\/0\.2\.0 appdropper\/1\.2\.0 node\//);
+      assert.ok(
+        reserve.headers["user-agent"].startsWith(`appdropper-mcp/${pkg.version} appdropper/1.2.0 node/`),
+        reserve.headers["user-agent"],
+      );
       const put = api.requests.find((r) => r.method === "PUT");
       assert.equal(put.bytes, 4096, "the whole file reached storage");
       assert.equal(put.headers.authorization, undefined, "the token must never go to storage");
